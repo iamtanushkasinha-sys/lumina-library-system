@@ -21,13 +21,15 @@ class AnalyticsManager {
     const labels = Object.keys(categoryData);
     const data = Object.values(categoryData);
 
+    // Heritage Library & Archival Color Palette
     const colors = [
-      '#4f46e5', '#06b6d4', '#10b981', '#f59e0b',
-      '#ec4899', '#8b5cf6', '#64748b', '#ef4444'
+      '#14532d', '#d97706', '#0f766e', '#9f1239',
+      '#78350f', '#1e40af', '#4d7c0f', '#57534e'
     ];
 
     if (typeof Chart !== 'undefined') {
       const ctx = canvas.getContext('2d');
+      const isDark = document.documentElement.classList.contains('dark');
       this.categoryChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
@@ -36,7 +38,7 @@ class AnalyticsManager {
             data: data,
             backgroundColor: colors.slice(0, labels.length),
             borderWidth: 2,
-            borderColor: document.documentElement.classList.contains('dark') ? '#1e293b' : '#ffffff'
+            borderColor: isDark ? '#1c1917' : '#fffdf8'
           }]
         },
         options: {
@@ -47,19 +49,19 @@ class AnalyticsManager {
               position: 'right',
               labels: {
                 boxWidth: 12,
-                font: { family: 'Inter, system-ui, sans-serif', size: 11 },
-                color: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+                font: { family: '"Plus Jakarta Sans", Inter, system-ui, sans-serif', size: 11 },
+                color: isDark ? '#d6d3d1' : '#57534e'
               }
             },
             tooltip: {
               callbacks: {
                 label: function(context) {
-                  return ` ${context.label}: ${context.raw} copies`;
+                  return ` ${context.label}: ${context.raw} volumes`;
                 }
               }
             }
           },
-          cutout: '68%'
+          cutout: '66%'
         }
       });
     } else {
@@ -73,7 +75,7 @@ class AnalyticsManager {
                 <span>${lbl}</span>
                 <span>${data[i]} copies</span>
               </div>
-              <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+              <div class="w-full bg-stone-200 dark:bg-stone-700 h-2 rounded-full overflow-hidden">
                 <div class="h-full rounded-full" style="width: ${(data[i] / Math.max(...data, 1) * 100)}%; background-color: ${colors[i % colors.length]}"></div>
               </div>
             </div>
@@ -99,8 +101,8 @@ class AnalyticsManager {
     if (typeof Chart !== 'undefined') {
       const ctx = canvas.getContext('2d');
       const isDark = document.documentElement.classList.contains('dark');
-      const textColor = isDark ? '#94a3b8' : '#64748b';
-      const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      const textColor = isDark ? '#a8a29e' : '#78716c';
+      const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(120,113,108,0.12)';
 
       this.trendChart = new Chart(ctx, {
         type: 'bar',
@@ -108,16 +110,16 @@ class AnalyticsManager {
           labels: months,
           datasets: [
             {
-              label: 'Checkouts',
+              label: 'Books Issued',
               data: checkouts,
-              backgroundColor: '#4f46e5',
+              backgroundColor: isDark ? '#10b981' : '#14532d',
               borderRadius: 6,
               barPercentage: 0.6
             },
             {
-              label: 'Returns',
+              label: 'Books Returned',
               data: returns,
-              backgroundColor: '#10b981',
+              backgroundColor: '#d97706',
               borderRadius: 6,
               barPercentage: 0.6
             }
@@ -132,7 +134,7 @@ class AnalyticsManager {
               align: 'end',
               labels: {
                 boxWidth: 12,
-                font: { family: 'Inter, system-ui, sans-serif', size: 12 },
+                font: { family: '"Plus Jakarta Sans", Inter, system-ui, sans-serif', size: 12 },
                 color: textColor
               }
             }

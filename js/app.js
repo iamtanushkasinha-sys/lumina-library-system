@@ -146,15 +146,19 @@ function setupSearchAndFilters() {
   if (viewGridBtn && viewTableBtn) {
     viewGridBtn.addEventListener('click', () => {
       window.uiRenderer.bookViewMode = 'grid';
-      viewGridBtn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-indigo-600');
-      viewTableBtn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-indigo-600');
+      viewGridBtn.classList.add('bg-white', 'dark:bg-stone-700', 'shadow-sm', 'text-emerald-800', 'dark:text-amber-400');
+      viewGridBtn.classList.remove('text-stone-400');
+      viewTableBtn.classList.remove('bg-white', 'dark:bg-stone-700', 'shadow-sm', 'text-emerald-800', 'dark:text-amber-400');
+      viewTableBtn.classList.add('text-stone-400');
       window.uiRenderer.renderBooks();
     });
 
     viewTableBtn.addEventListener('click', () => {
       window.uiRenderer.bookViewMode = 'table';
-      viewTableBtn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-indigo-600');
-      viewGridBtn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-indigo-600');
+      viewTableBtn.classList.add('bg-white', 'dark:bg-stone-700', 'shadow-sm', 'text-emerald-800', 'dark:text-amber-400');
+      viewTableBtn.classList.remove('text-stone-400');
+      viewGridBtn.classList.remove('bg-white', 'dark:bg-stone-700', 'shadow-sm', 'text-emerald-800', 'dark:text-amber-400');
+      viewGridBtn.classList.add('text-stone-400');
       window.uiRenderer.renderBooks();
     });
   }
@@ -196,11 +200,11 @@ function setupSearchAndFilters() {
   document.querySelectorAll('.circ-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.circ-tab-btn').forEach(b => {
-        b.classList.remove('border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400');
-        b.classList.add('border-transparent', 'text-slate-500');
+        b.classList.remove('border-emerald-700', 'text-emerald-800', 'dark:border-amber-400', 'dark:text-amber-400');
+        b.classList.add('border-transparent', 'text-stone-500');
       });
-      btn.classList.add('border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400');
-      btn.classList.remove('border-transparent', 'text-slate-500');
+      btn.classList.add('border-emerald-700', 'text-emerald-800', 'dark:border-amber-400', 'dark:text-amber-400');
+      btn.classList.remove('border-transparent', 'text-stone-500');
 
       window.uiRenderer.circulationFilter = btn.getAttribute('data-status');
       window.uiRenderer.renderCirculation();
