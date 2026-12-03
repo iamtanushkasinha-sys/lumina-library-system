@@ -77,24 +77,63 @@ function initTheme() {
 
 // Navigation Wiring
 function setupNavigation() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('mobileSidebarBackdrop');
+  const mobileToggle = document.getElementById('mobileMenuToggle');
+  const mobileClose = document.getElementById('mobileSidebarClose');
+
+  const closeMobileSidebar = () => {
+    if (sidebar) sidebar.classList.add('-translate-x-full');
+    if (backdrop) backdrop.classList.add('hidden');
+  };
+
+  const openMobileSidebar = () => {
+    if (sidebar) sidebar.classList.remove('-translate-x-full');
+    if (backdrop) backdrop.classList.remove('hidden');
+  };
+
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const targetView = link.getAttribute('data-view');
       if (targetView) {
         window.uiRenderer.switchView(targetView);
+        closeMobileSidebar();
       }
     });
   });
 
-  // Mobile menu toggle
-  const mobileToggle = document.getElementById('mobileMenuToggle');
-  const sidebar = document.getElementById('sidebar');
-  if (mobileToggle && sidebar) {
-    mobileToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('-translate-x-full');
+  // Also close mobile sidebar when tapping footer action buttons inside it
+  if (sidebar) {
+    sidebar.querySelectorAll('button').forEach(btn => {
+      if (btn.id !== 'mobileSidebarClose' && btn.id !== 'themeToggleBtn') {
+        btn.addEventListener('click', () => closeMobileSidebar());
+      }
     });
   }
+
+  // Mobile menu toggle
+  if (mobileToggle && sidebar) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (sidebar.classList.contains('-translate-x-full')) {
+        openMobileSidebar();
+      } else {
+        closeMobileSidebar();
+      }
+    });
+  }
+
+  if (mobileClose) {
+    mobileClose.addEventListener('click', closeMobileSidebar);
+  }
+
+  if (backdrop) {
+    backdrop.addEventListener('click', closeMobileSidebar);
+  }
+
+  // Expose helper globally for Escape key or other handlers
+  window.closeMobileSidebar = closeMobileSidebar;
 }
 
 // Search & Filter event handlers with debounce
@@ -623,12 +662,15 @@ function setupDataManagement() {
 // Global Keyboard Shortcuts
 function setupKeyboardShortcuts() {
   document.addEventListener('keydown', (e) => {
-    // Escape closes any open modal
+    // Escape closes any open modal and mobile sidebar
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-backdrop.active').forEach(m => {
         m.classList.remove('active');
       });
       document.body.classList.remove('overflow-hidden');
+      if (typeof window.closeMobileSidebar === 'function') {
+        window.closeMobileSidebar();
+      }
     }
 
     // Ctrl + K or '/' focuses book search if on books page

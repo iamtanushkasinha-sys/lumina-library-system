@@ -1758,6 +1758,9 @@ class UIRenderer {
     }
 
     this.closeModal('modalLogin');
+    if (typeof window.closeMobileSidebar === 'function') {
+      window.closeMobileSidebar();
+    }
     this.toast("You have logged out. Please sign in to continue.", "info");
   }
 
