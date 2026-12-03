@@ -194,6 +194,7 @@ class LibraryEngine {
       }
     }
 
+    const settings = this.storage.getSettings();
     const fineNote = loan.fineAmount > 0 ? ` with ${waiveFine ? 'waived' : 'collected'} fine of ${settings.currencySymbol || '₹'}${loan.fineAmount.toFixed(2)}` : '';
     this.storage.logActivity('return', `${member ? member.name : 'Member'} returned "${book ? book.title : 'Book'}"${fineNote}`);
 
